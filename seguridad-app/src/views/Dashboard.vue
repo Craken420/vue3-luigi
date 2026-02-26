@@ -13,6 +13,14 @@
         <div class="text-4xl mb-4">{{ programa.icono }}</div>
         <h2 class="text-xl font-bold mb-2">{{ programa.nombre }}</h2>
         <p class="text-gray-600 mb-4">{{ programa.descripcion }}</p>
+        <span 
+          class="inline-block px-2 py-1 text-xs rounded"
+          :class="programa.tipo === 'iframe' ? 'bg-purple-100 text-purple-800' : 'bg-green-100 text-green-800'"
+        >
+          <router-link :to="programa.path">
+            {{ programa.tipo === 'iframe' ? '🔒 Iframe' : '📄 Directo' }}
+          </router-link>
+        </span>
       </div>
     </div>
     
@@ -41,13 +49,17 @@ const programasDisponibles = computed(() => [
     id: 'ventas',
     nombre: 'Módulo de Ventas',
     descripcion: 'Gestión de ventas y facturación',
-    icono: '💰'
+    icono: '💰',
+    tipo: 'local',
+    path: '/login'
   },
   {
     id: 'inventario',
     nombre: 'Módulo de Inventario',
     descripcion: 'Control de stock y productos',
     icono: '📦',
+    tipo: 'local',
+    path: '/login'
   },
   {
     id: 'usuarios',
