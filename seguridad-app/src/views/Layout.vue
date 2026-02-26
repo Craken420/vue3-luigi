@@ -1,20 +1,17 @@
 <script setup>
 import { ref } from 'vue'
-import AppSidebar from './AppSidebar.vue'
+import AppSidebar from './../components/AppSidebar.vue'
 
-defineProps({
-  msg: String,
-})
-
-function cerrar() {
-  console.log('cerrar')
-}
 </script>
 
 <template>
   <div class="flex h-screen">
     <!-- Sidebar -->
     <AppSidebar />
+    <!-- Contenido principal -->
+    <div class="flex-1 bg-black">
+      <router-view></router-view>
+    </div>
   </div>
 </template>
 

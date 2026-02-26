@@ -1,11 +1,13 @@
 <script setup>
-import { useAuthStore } from './../../stores/authStore'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/authStore'
 
 const authStore = useAuthStore()
-
+const router = useRouter()
 
 function logout() {
   authStore.logout()
+  router.push('/login')
 }
 
 </script>
@@ -16,6 +18,13 @@ function logout() {
       <p class="text-sm text-gray-400 mt-2">{{ authStore.user?.nombre }}</p>
     </div>
     <nav class="mt-4">
+      <router-link 
+        to="/dashboard" 
+        class="block px-4 py-2 hover:bg-gray-700"
+        active-class="bg-gray-900"
+      >
+        📊 Dashboard
+      </router-link>
       <button
         @click="logout"
         class="w-full text-left px-4 py2 hover:bg-gray-700 mt-4"
