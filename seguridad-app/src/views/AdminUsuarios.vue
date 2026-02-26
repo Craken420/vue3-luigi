@@ -53,9 +53,41 @@
         </form>
       </div>
     </div>
+    
+    <!-- Tabla de usuarios -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <table class="min-w-full">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Usuario</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rol</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr v-for="usuario in usuarios" :key="usuario.id">
+            <td class="px-6 py-4">{{ usuario.id }}</td>
+            <td class="px-6 py-4">{{ usuario.username }}</td>
+            <td class="px-6 py-4">{{ usuario.nombre }}</td>
+            <td class="px-6 py-4">{{ usuario.role }}</td>
+            <td class="px-6 py-4">
+              <span :class="usuario.activo ? 'text-green-600' : 'text-red-600'">
+                {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="px-6 py-4">
+              <button @click="editarUsuario(usuario)" class="text-blue-600 hover:text-blue-900 mr-3">Editar</button>
+              <button @click="eliminarUsuario(usuario.id)" class="text-red-600 hover:text-red-900">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
-
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useUsuariosStore } from './../stores/usuarios'
@@ -86,6 +118,18 @@ function guardarUsuario() {
   console.log('guardarUsuario')
   cerrarFormulario()
   cargarUsuarios()
+}
+
+function editarUsuario(usuario) {
+  usuarioEditando.value = usuario
+  formUsuario.value = { ...usuario, password: '' }
+  mostrarFormulario.value = true
+}
+
+function eliminarUsuario(id) {
+  if (confirm('¿Estás seguro?')) {
+    cargarUsuarios()
+  }
 }
 
 function cerrarFormulario() {
