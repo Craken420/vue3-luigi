@@ -12,8 +12,27 @@ export const useUsuariosStore = defineStore('usuarios', () => {
     return usuarios.value
   }
 
+  function addUsuario(usuario) {
+    const newId = Math.max(...usuarios.value.map(u => u.id)) + 1
+    usuarios.value.push({ ...usuario, id: newId })
+  }
+
+  function updateUsuario(usuario) {
+    const index = usuarios.value.findIndex(u => u.id === usuario.id)
+    if (index !== -1) {
+      usuarios.value[index] = usuario
+    }
+  }
+
+  function deleteUsuario(id) {
+    usuarios.value = usuarios.value.filter(u => u.id !== id)
+  }
+
   return {
     usuarios,
-    getUsuarios
+    getUsuarios,
+    addUsuario,
+    updateUsuario,
+    deleteUsuario
   }
 })

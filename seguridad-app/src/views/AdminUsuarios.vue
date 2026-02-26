@@ -1,7 +1,7 @@
 <template>
   <div class="p-6">
     <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold">Administración de Usuarios</h1>
+      <h1 class="text-2xl font-bold text-white">Administración de Usuarios</h1>
       <button 
         @click="mostrarFormulario = true"
         class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
@@ -88,9 +88,10 @@
     </div>
   </div>
 </template>
+
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useUsuariosStore } from './../stores/usuarios'
+import { useUsuariosStore } from '../stores/usuarios'
 
 const usuariosStore = useUsuariosStore()
 const usuarios = ref([])
@@ -104,20 +105,12 @@ const formUsuario = ref({
   activo: true
 })
 
-onMounted(() => {
-  router.push('/dashboard')
-  
-  cargarUsuarios()
+onMounted(async () => {
+  await cargarUsuarios()
 })
 
 function cargarUsuarios() {
   usuarios.value = usuariosStore.getUsuarios()
-}
-
-function guardarUsuario() {
-  console.log('guardarUsuario')
-  cerrarFormulario()
-  cargarUsuarios()
 }
 
 function editarUsuario(usuario) {
@@ -126,8 +119,19 @@ function editarUsuario(usuario) {
   mostrarFormulario.value = true
 }
 
+function guardarUsuario() {
+  if (usuarioEditando.value) {
+    usuariosStore.updateUsuario({ ...usuarioEditando.value, ...formUsuario.value })
+  } else {
+    usuariosStore.addUsuario(formUsuario.value)
+  }
+  cerrarFormulario()
+  cargarUsuarios()
+}
+
 function eliminarUsuario(id) {
   if (confirm('¿Estás seguro?')) {
+    usuariosStore.deleteUsuario(id)
     cargarUsuarios()
   }
 }
