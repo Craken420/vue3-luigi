@@ -1,28 +1,30 @@
 <template>
   <div class="p-6">
-    <h1>Dashboard</h1>
+    <h1 class="text-3xl font-bold mb-6">Dashboard</h1>
     
     <!-- Tarjetas de programas según permisos -->
-    <div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
       <div 
         v-for="programa in programasDisponibles" 
         :key="programa.id"
+        class="bg-white rounded-lg shadow-md p-6 cursor-pointer hover:shadow-lg transition"
         @click="abrirPrograma(programa)"
       >
-        <div>{{ programa.icono }}</div>
-        <h2>{{ programa.nombre }}</h2>
-        <p>{{ programa.descripcion }}</p>
+        <div class="text-4xl mb-4">{{ programa.icono }}</div>
+        <h2 class="text-xl font-bold mb-2">{{ programa.nombre }}</h2>
+        <p class="text-gray-600 mb-4">{{ programa.descripcion }}</p>
       </div>
-    </div> 
+    </div>
     
     <!-- Contenedor donde Luigi cargará los microfrontends -->
-    <div>
-      <p>
+    <div id="luigi-container" class="bg-white rounded-lg shadow-md p-6 min-h-[400px]">
+      <p class="text-gray-500 text-center" v-if="!programaActivo">
         Selecciona un programa para comenzar
       </p>
     </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
