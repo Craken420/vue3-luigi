@@ -3,8 +3,7 @@
     <div class="bg-white p-8 rounded-lg shadow-md w-96">
       <h1 class="text-2xl font-bold mb-6 text-center">Módulo de Seguridad</h1>
       
-      <div v-if="error"
-        class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
         {{ error }}
       </div>
       
@@ -55,19 +54,12 @@ const error = ref('')
 
 async function handleLogin() {
   error.value = ''
-  const result = await login(username.value, password.value)
+  const result = await authStore.login(username.value, password.value)
   
   if (result.success) {
     router.push('/dashboard')
   } else {
     error.value = result.error
-  }
-}
-
-function login(username, password) {
-  console.log('login: ', username, password)
-  return {
-    success: true
   }
 }
 </script>

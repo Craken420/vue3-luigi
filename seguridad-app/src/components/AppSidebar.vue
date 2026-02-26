@@ -25,11 +25,12 @@ function logout() {
       >
         📊 Dashboard
       </router-link>
-      <button
-        @click="logout"
-        class="w-full text-left px-4 py2 hover:bg-gray-700 mt-4"
+      
+      <button 
+        @click="logout" 
+        class="w-full text-center px-4 py-2 hover:bg-gray-700 mt-4"
       >
-        🚪 Cerrar sesión
+        🚪 Cerrar Sesión
       </button>
     </nav>
   </div>

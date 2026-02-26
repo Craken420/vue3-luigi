@@ -92,8 +92,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useUsuariosStore } from '../stores/usuarios'
+import { useAuthStore } from '../stores/authStore'
 
 const usuariosStore = useUsuariosStore()
+const authStore = useAuthStore()
 const usuarios = ref([])
 const mostrarFormulario = ref(false)
 const usuarioEditando = ref(null)
@@ -105,8 +107,11 @@ const formUsuario = ref({
   activo: true
 })
 
-onMounted(async () => {
-  await cargarUsuarios()
+onMounted(() => {
+  if (!authStore.hasPermission('admin-usuarios')) {
+    router.push('/dashboard')
+  }
+  cargarUsuarios()
 })
 
 function cargarUsuarios() {
