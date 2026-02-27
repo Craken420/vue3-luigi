@@ -1,17 +1,14 @@
-import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
+import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
-  server: {
-    port: 8081,
-    strictPort: true
-  },
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // Forzar el uso de la versión con compilador en tiempo de ejecución
+      vue: 'vue/dist/vue.esm-bundler.js'
     }
-  },
+  }
 })

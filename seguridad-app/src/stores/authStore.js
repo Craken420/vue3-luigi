@@ -5,12 +5,12 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref(null)
   const token = ref(localStorage.getItem('token'))
   const permissions = ref([])
+  const initialized = ref(false)
 
   const isAuthenticated = computed(() => !!token.value)
   const hasPermission = (permission) => permissions.value.includes(permission)
 
   function login(username, password) {
-    // Simulación de login - en producción sería una llamada API
     return new Promise((resolve) => {
       setTimeout(() => {
         if (username === 'admin' && password === 'admin') {
@@ -48,7 +48,8 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('permissions')
   }
 
-  function checkAuth() {
+  // checkAuth AHORA ES ASYNC Y RETORNA UNA PROMESA (aunque no haga operaciones asíncronas)
+  async function checkAuth() {
     const storedToken = localStorage.getItem('token')
     const storedUser = localStorage.getItem('user')
     const storedPermissions = localStorage.getItem('permissions')
@@ -58,6 +59,9 @@ export const useAuthStore = defineStore('auth', () => {
       user.value = JSON.parse(storedUser)
       permissions.value = storedPermissions ? JSON.parse(storedPermissions) : []
     }
+    initialized.value = true
+    // Retorna explícitamente para que pueda usarse con .then()
+    return Promise.resolve()
   }
 
   return {
@@ -68,6 +72,7 @@ export const useAuthStore = defineStore('auth', () => {
     hasPermission,
     login,
     logout,
-    checkAuth
+    checkAuth,
+    initialized
   }
 })

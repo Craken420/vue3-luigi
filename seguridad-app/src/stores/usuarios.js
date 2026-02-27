@@ -13,7 +13,7 @@ export const useUsuariosStore = defineStore('usuarios', () => {
   }
 
   function addUsuario(usuario) {
-    const newId = Math.max(...usuarios.value.map(u => u.id)) + 1
+    const newId = Math.max(...usuarios.value.map(u => u.id), 0) + 1
     usuarios.value.push({ ...usuario, id: newId })
   }
 

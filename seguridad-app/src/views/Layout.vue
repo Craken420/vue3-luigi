@@ -1,22 +1,16 @@
 <script setup>
-import { ref } from 'vue'
-import AppSidebar from './../components/AppSidebar.vue'
+import AppSidebar from '../components/AppSidebar.vue'
+import { useAuthStore } from '../stores/authStore'
 
+const authStore = useAuthStore()
 </script>
 
 <template>
-  <div class="flex h-screen">
-    <!-- Sidebar -->
+  <div v-if="authStore.isAuthenticated" class="flex h-screen">
     <AppSidebar />
-    <!-- Contenido principal -->
-    <div class="flex-1 bg-black">
-      <router-view></router-view>
+    <div class="flex-1 bg-gray-100 overflow-auto">
+      <router-view />
     </div>
   </div>
+  <router-view v-else />
 </template>
-
-<style scoped>
-.read-the-docs {
-  color: #888;
-}
-</style>

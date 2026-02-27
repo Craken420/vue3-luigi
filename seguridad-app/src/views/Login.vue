@@ -10,29 +10,14 @@
       <form @submit.prevent="handleLogin">
         <div class="mb-4">
           <label class="block text-gray-700 text-sm font-bold mb-2">Usuario</label>
-          <input 
-            v-model="username"
-            type="text"
-            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
-            required
-          >
+          <input v-model="username" type="text" class="w-full px-3 py-2 border border-gray-300 rounded" required>
         </div>
-        
         <div class="mb-6">
           <label class="block text-gray-700 text-sm font-bold mb-2">Contraseña</label>
-          <input 
-            v-model="password"
-            type="password"
-            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
-            required
-          >
-          <p class="text-xs text-gray-500 mt-1">Usuario: admin / Contraseña: admin</p>
+          <input v-model="password" type="password" class="w-full px-3 py-2 border border-gray-300 rounded" required>
+          <p class="text-xs text-gray-500 mt-1">admin / admin</p>
         </div>
-        
-        <button 
-          type="submit"
-          class="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition duration-200"
-        >
+        <button type="submit" class="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600">
           Iniciar Sesión
         </button>
       </form>
@@ -47,7 +32,6 @@ import { useRouter } from 'vue-router'
 
 const authStore = useAuthStore()
 const router = useRouter()
-
 const username = ref('')
 const password = ref('')
 const error = ref('')
@@ -55,9 +39,9 @@ const error = ref('')
 async function handleLogin() {
   error.value = ''
   const result = await authStore.login(username.value, password.value)
-  
   if (result.success) {
-    router.push('/dashboard')
+    await router.push('/dashboard')
+    // 👇 NO llames a initLuigiApp aquí
   } else {
     error.value = result.error
   }
